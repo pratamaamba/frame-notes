@@ -12,3 +12,7 @@ export function validate(frames) {
   });
 }
 
+export function order(frames) {
+  return validate(frames).sort((a, b) => a.sleeve.localeCompare(b.sleeve, 'en', { numeric: true }) || a.frame - b.frame);
+}
+
