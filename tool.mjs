@@ -1,3 +1,4 @@
+import { pathToFileURL } from 'node:url';
 import { readFileSync } from 'node:fs';
 
 export function validate(frames) {
@@ -16,3 +17,6 @@ export function order(frames) {
   return validate(frames).sort((a, b) => a.sleeve.localeCompare(b.sleeve, 'en', { numeric: true }) || a.frame - b.frame);
 }
 
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  console.log(JSON.stringify(order(JSON.parse(readFileSync(process.argv[2], 'utf8'))), null, 2));
+}
